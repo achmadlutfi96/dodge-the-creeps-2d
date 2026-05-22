@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://usxiw1m1g7by"]
+
+[ext_resource type="Texture2D" uid="uid://dqqecj8wfbv8k" path="res://art/enemyFlyingAlt_1.png" id="1_7rqy1"]
+[ext_resource type="Script" uid="uid://d25pktjc1ph8k" path="res://Scripts/Mob.cs" id="1_o80aq"]
+[ext_resource type="Texture2D" uid="uid://bseyagq4jwcx" path="res://art/enemyFlyingAlt_2.png" id="2_o80aq"]
+[ext_resource type="Texture2D" uid="uid://d0c2n5ndpwwk2" path="res://art/enemySwimming_1.png" id="3_3eh6w"]
+[ext_resource type="Texture2D" uid="uid://b87g8qu35hxqx" path="res://art/enemySwimming_2.png" id="4_gcfvf"]
+[ext_resource type="Texture2D" uid="uid://dosbrnsddwkrj" path="res://art/enemyWalking_1.png" id="5_o6sl4"]
+[ext_resource type="Texture2D" uid="uid://dv8f3b1gea2bm" path="res://art/enemyWalking_2.png" id="6_ngef6"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ganfo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_7rqy1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_o80aq")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_3eh6w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_gcfvf")
+}],
+"loop": true,
+"name": &"swim",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_o6sl4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ngef6")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 3.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7rqy1"]
+radius = 38.0
+height = 100.0
+
+[node name="Mob" type="RigidBody2D" unique_id=1824216176]
+collision_mask = 0
+gravity_scale = 0.0
+script = ExtResource("1_o80aq")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1431993988]
+scale = Vector2(0.75, 0.75)
+sprite_frames = SubResource("SpriteFrames_ganfo")
+animation = &"walk"
+frame = 1
+frame_progress = 0.6670883
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=291934366]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_7rqy1")
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=72023289]
+rect = Rect2(-31, -32, 67, 62)
+enable_node_path = NodePath("../CollisionShape2D")
+
+[connection signal="screen_exited" from="VisibleOnScreenEnabler2D" to="." method="OnVisibleOnScreenNotifier2DScreenExited"]
